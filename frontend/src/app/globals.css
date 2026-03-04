@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto+Slab:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #1C2E4A;
+  --color-background: #FFFFFF;
+  --color-accent: #D97722;
+  --color-steel: #737D8C;
+  --color-graphite: #3D4757;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-graphite font-sans antialiased;
+    min-height: 100vh;
+    min-width: 320px;
+  }
+
+  h1, h2, h3 {
+    @apply font-display text-primary;
+  }
+
+  h1 { @apply text-4xl md:text-display-1 font-bold; }
+  h2 { @apply text-3xl md:text-display-2 font-bold; }
+  h3 { @apply text-xl md:text-display-3 font-medium; }
+
+  ::selection {
+    background: #D97722;
+    color: #FFFFFF;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #737D8C #f0f0f0;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: #f0f0f0;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: #737D8C;
+    border-radius: 3px;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-3 sm:px-6 min-h-[44px] bg-accent text-white font-semibold font-sans text-sm sm:text-base
+           rounded-sm hover:bg-accent-hover transition-all duration-200 hover:scale-[1.02]
+           active:scale-[0.98] cursor-pointer touch-manipulation;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-3 sm:px-6 min-h-[44px] border-2 border-primary text-primary font-semibold font-sans text-sm sm:text-base
+           rounded-sm hover:bg-primary hover:text-white transition-all duration-200 cursor-pointer touch-manipulation;
+  }
+
+  .card {
+    @apply bg-white border border-steel/20 rounded-sm overflow-hidden
+           hover:border-graphite/40 transition-all duration-300 shadow-sm;
+  }
+
+  .section-title {
+    @apply font-display font-bold text-primary mb-2;
+  }
+
+  .accent-line {
+    @apply w-16 h-0.5 bg-steel mb-8;
+  }
+
+  .tag {
+    @apply inline-block px-3 py-1 text-caption font-medium bg-graphite/10 text-graphite
+           border border-steel/30 rounded-sm;
+  }
+
+  .input-field {
+    @apply px-4 py-3 min-h-[44px] bg-white border border-steel/30 text-graphite
+           placeholder-steel rounded-sm focus:outline-none focus:border-graphite focus:ring-1 focus:ring-graphite/20
+           transition-colors text-base sm:text-sm font-sans touch-manipulation;
+  }
+}
